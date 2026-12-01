@@ -1,228 +1,167 @@
-# Ashutosh
+# server.R
+# Builds the plots and tables. Data and statistics come from global.R.
 
-shinyServer(function(input, output) {
-   
-#++++++++ Page:1, FIGURE 1: Select Stage from drop down, get percentage of that stage from Year 2007-2016
-  output$itype_year_plt <- renderPlotly({
-    stage_itype_year_melt1 %>% 
-      filter(Year == input$year) %>% 
-      group_by(Year, Status, variable)%>%
-      ggplot(aes(x=Status, y=value)) +
-      geom_col(aes(fill=variable),  color="black", width = 0.8)+ 
-      labs(fill = "Cancer Stage", x= "Type Of Health Insurance", y= "% Cancer Stage Diagnosed", caption="Data Source: NCDB")+
-      theme_bw(base_size = 16, base_family = "helvetica") +
-      theme(
-        plot.caption=element_text(size=15, face= "italic"),
-        legend.title=element_blank(),
-        legend.background = element_rect(fill="white",
-                                         size=0.5, linetype="solid", 
-                                         colour ="black"),
-        plot.margin = unit(c(4, 1, 3, 8), "lines") 
-      )# Closing ggplot
-    })# closing Figure 1
-  
- #++++++++ Page: 2, Select YEAR from drop down, get percentage of all cancer stage in all Insurance type
-  output$allyear_plt <- renderPlot({
-    stage_itype_year_melt1 %>%
-      group_by(Year, Status) %>%
-      filter(variable == input$stage) %>% 
-      ggplot(aes(x= Year, y = value, shape = factor(Status)), group=1) +
-      geom_point(aes(colour = factor(Status)), group=1, size=6)+
-      geom_line(aes(colour = factor(Status)), group=1, size= 2)+
-      facet_wrap(~Status, scales = "free")+
-      labs(title="Cancer Stage Diagnosis By Health Insurance Type: 2007-2017", 
-           y="% Cancer Stage Diagnosed", 
-           x="Year of Diagnosis", 
-           caption="Data Source: NCDB")+
-      theme_bw(base_size = 24)+
-      theme(
-        plot.caption=element_text(size=15, face= "italic"),
-        legend.position="none",
-        plot.title = element_text(color="black", size=20, face="bold", hjust=0.5, lineheight=2),
-        axis.text.x = element_text(size=18, face="bold", angle=90),
-        axis.text.y = element_text(size=20, face="bold")
-        
-      )# closing ggplot
-    
-  })# closing Figure 2
-  
-#+++++++++ Page 3: AFFORDABLE CARE ACT 
-  output$pre_ACA_plt <- renderPlotly({
-    pre_post_data_melt1 %>%
-      filter(str_detect(ACA, "pre_ACA")) %>% 
-      group_by(Status, Stage) %>%
-      ggplot(aes(x=Status, y= Percentage)) +
-      geom_col(aes(fill=Stage), color="black", width = 0.8)+ 
-      theme_bw(base_size = 18, base_family = "helvetica")+
-      labs(x = "Type Of Health Insurance", y = "% Cancer Stage Diagnosed", fill = "Cancer Stage")+
-      theme(legend.position="right",
-            legend.title=element_blank(),
-            axis.title.x = element_text(color="black", size=18),
-            axis.title.y = element_text(color="black", size=18),
-            axis.text.x = element_text(size=14, angle=0),
-            axis.text.y = element_text(size=14, angle=0),
-            legend.text = element_text(size=16),
-            legend.background = element_rect(fill="white",
-                                             size=0.5, linetype="solid", 
-                                             colour ="black"),
-            plot.margin = unit(c(4, 1, 3, 8), "lines")
-      )
-  })# closing renderplot pre_ACA_plt
-  
-  output$post_ACA_plt <- renderPlotly({
-    pre_post_data_melt1 %>%
-      filter(str_detect(ACA, "post_ACA")) %>% 
-      group_by(Status, Stage) %>%
-      ggplot(aes(x=Status, y= Percentage)) +
-      geom_col(aes(fill=Stage), color="black", width = 0.8)+ 
-      theme_bw(base_size = 18, base_family = "helvetica")+
-      labs(x = "Type Of Health Insurance", y = "% Cancer Stage Diagnosed", fill = "Cancer Stage")+
-      theme(legend.position="right",
-            legend.title=element_blank(),
-            axis.title.x = element_text(color="black", size=18),
-            axis.title.y = element_text(color="black", size=18),
-            axis.text.x = element_text(size=14, angle=0),
-            axis.text.y = element_text(size=14, angle=0),
-            legend.text = element_text(size=16),
-            legend.background = element_rect(fill="white",
-                                             size=0.5, linetype="solid", 
-                                             colour ="black"),
-            plot.margin = unit(c(4, 1, 3, 8), "lines")
-      )
-    
-    
-  })# closing renderplot post_ACA_plt
-  
-#+++++++++++++++++++++Difference bar plot+++++++
-  # Lollipop graph
-  output$difference_plot_lolipop <- renderPlotly({
-    
-    pre_post_data_lolipop$hover <- with(pre_post_data_lolipop, paste('</br>Stage :', Stage, '</br>After ACA :',
-                                                                     Post_ACA_difference))
-    
-    pre_post_data_lolipop %>% 
-      filter(Status == input$status) %>% 
-      ggplot(aes(x=Stage, y=Post_ACA_difference, label=Post_ACA_difference)) + 
-      geom_point(aes(x=Stage, y=Post_ACA_difference), stat='identity', color= "deeppink4", size=10)  +
-      geom_segment(aes(y = 0, x = Stage, yend = Post_ACA_difference, xend = Stage), color = "deeppink4") +
-      #geom_text(color="white", size=2) +
-      ylim(-10, 10) +
-      coord_flip() +
-      theme_bw()+
-      theme_bw(base_family = "helvetica", base_size = 18) +
-      labs(x= "", y= "% Difference In Cancer Stage After ACA")+
-      theme(legend.position="right",
-            legend.title=element_blank(),
-            axis.title.x = element_text(color="black", size=18),
-            axis.title.y = element_text(color="black", size=18),
-            axis.text.x = element_text(size=14, angle=0),
-            axis.text.y = element_text(size=14, angle=0),
-            legend.text = element_text(size=16),
-            legend.background = element_rect(fill="white",
-                                             size=0.5, linetype="solid", 
-                                             colour ="black"),
-            plot.margin = unit(c(4, 1, 3, 8), "lines")
-      )
-    
-  })#closing renderplot-difference_lolipop
-  
-  #
-  output$difference_barplot <- renderPlotly({
-    pre_post_data_new %>% 
-      filter(Status == input$status) %>% 
-      ggplot(aes(x=Stage, y=post_ACA-pre_ACA)) +
-      geom_bar(stat = "identity", aes(fill= Stage), color="black", width = 0.9) +
-      # facet_wrap(~ Status) +
-      coord_flip()+
-      theme_bw(base_family = "helvetica", base_size = 18) +
-      labs(x= "", y= "% Difference In Cancer Stage After ACA")+
-      theme(legend.position ="none",
-            legend.title = element_blank(),
-            axis.title.x = element_text(color="black", size=18),
-            axis.title.y = element_text(color="black", size=18),
-            axis.text.x = element_text(size=14, angle=0),
-            axis.text.y = element_text(size=14, angle=0),
-            legend.text = element_text(size=16),
-            legend.background = element_rect(fill="white",
-                                             size=0.5, linetype="solid", 
-                                             colour ="black"),
-            plot.margin = unit(c(4, 1, 3, 8), "lines")
-      )
-    
-  })#closing renderplot-difference_barplot
-  
-  
-#++++++++ Page 4: Mosaic plot  
-  output$mosaic_plot <- renderPlot({
-    ggplot(Y2007mx, aes(ymin = ymin, ymax = ymax,
-                        xmin = xmin, xmax = xmax, fill = variable)) +
-      geom_rect(color = I("black")) +
-      geom_text(aes(x = xtext, y = ytext,
-                    label = ifelse(Status == "Medicare", paste(variable, " - ", round(value, digits = 0), "%", sep = ""), 
-                                   paste(round(value, digits = 0), "%", sep = ""))), size = 4) +
-      geom_text(aes(x = xtext, y = 100,
-                    label = paste(Status)), size = 6, angle=90, hjust = 0) +
-      #theme(plot.margin=unit(c(2,1,1,1),"cm"))+
-      #coord_cartesian(ylim = c(0, 130))+
-      coord_fixed(ratio=0.5, xlim = c(0, 100), ylim=c(0, 130))+
-      theme_classic() +
-      ggtitle("Stage Of Cancer Diagnosis By The Health Insurance Type: 2007")+
-      xlab("Type Of Health Insurance (%)") + 
-      ylab("% Cancer Stage Diagnosed")+
-      labs(fill = "Cancer Stage")+
-      theme(legend.position="right",
-            plot.title = element_text(color="black", face = "bold", size=25, hjust=0.5),
-            axis.title.x = element_text(color="black", face = "bold", size=20),
-            axis.title.y = element_text(color="black", face = "bold", size=20),
-            axis.text.x = element_text(size=16, face = "bold", angle=0),
-            axis.text.y = element_text(size=16, face = "bold", angle=0),
-            legend.text = element_text(size=18),
-            legend.title = element_text(size=20,face = "bold"),
-            legend.background = element_rect(fill="white",
-                                             size=0.5, linetype="solid", 
-                                             colour ="black"),
-            plot.margin = unit(c(4, 1, 3, 8), "lines")
-           
-      )# closing ggplot mosaic
-    
-  })#closing renderplot-mosaic
-  
-  
-  output$mosaic_plot2016 <- renderPlot({
-    ggplot(Y2016mx, aes(ymin = ymin, ymax = ymax,
-                        xmin = xmin, xmax = xmax, fill = variable)) +
-      geom_rect(color = I("black")) +
-      geom_text(aes(x = xtext, y = ytext,
-                    label = ifelse(Status == "Medicare", paste(variable, " - ", round(value, digits = 0), "%", sep = ""), 
-                                   paste(round(value, digits = 0), "%", sep = ""))), size = 4) +
-      geom_text(aes(x = xtext, y = 100,
-                    label = paste(Status)), size = 6, angle=90, hjust = 0) +
-      #theme(plot.margin=unit(c(2,1,1,1),"cm"))+
-      #coord_cartesian(ylim = c(0, 130))+
-      coord_fixed(ratio=0.5, xlim = c(0, 100), ylim=c(0, 130))+
-      theme_classic() +
-      ggtitle("Stage Of Cancer Diagnosis By The Health Insurance Type: 2016")+
-      xlab("Type Of Health Insurance (%)") + 
-      ylab("% Cancer Stage Diagnosed")+
-      labs(fill = "Cancer Stage")+
-      theme(legend.position="right",
-            plot.title = element_text(color="black", face = "bold", size=25, hjust=0.5),
-            axis.title.x = element_text(color="black", size=20,face = "bold"),
-            axis.title.y = element_text(color="black", size=20,face = "bold"),
-            axis.text.x = element_text(size=16, face = "bold", angle=0),
-            axis.text.y = element_text(size=16, face = "bold", angle=0),
-            legend.text = element_text(size=18),
-            legend.title = element_text(size=20, face = "bold"),
-            legend.background = element_rect(fill="white",
-                                             size=0.5, linetype="solid", 
-                                             colour ="black"),
-            plot.margin = unit(c(4, 1, 3, 8), "lines")
-            
-      )# closing ggplot mosaic 2016
-    
-  })#closing renderplot-mosaic 2016
-  
-  
-  
-})# Closing ShinyServer
+server <- function(input, output, session) {
 
+  # ---- Overview ----
+  output$overview_plot <- renderPlotly({
+    p <- ggplot(by_year, aes(x = year, y = pct_late, colour = insurance,
+                             text = paste0(insurance, ", ", year, ": ", pct(pct_late)))) +
+      aca_line +
+      geom_line(aes(group = insurance), linewidth = 1) +
+      geom_point(size = 2) +
+      scale_colour_manual(values = insurance_colors) +
+      scale_x_continuous(breaks = years) +
+      labs(x = NULL, y = "% stage III-IV", colour = NULL) +
+      theme_app
+    ggplotly(p, tooltip = "text") %>% no_legend()
+  })
+
+  # ---- Stage at diagnosis by insurance ----
+  output$dist_plot <- renderPlotly({
+    d <- counts
+    if (input$dist_year != "all") d <- filter(d, year == as.numeric(input$dist_year))
+    if (input$dist_known) d <- filter(d, stage %in% staged_codes)
+
+    d <- d %>%
+      group_by(insurance, stage_label) %>%
+      summarise(cases = sum(cases), .groups = "drop") %>%
+      group_by(insurance) %>%
+      mutate(pct = 100 * cases / sum(cases)) %>%
+      ungroup()
+
+    p <- ggplot(d, aes(x = pct, y = insurance, fill = stage_label,
+                       text = paste0(insurance, "<br>", stage_label, ": ", pct(pct),
+                                     " (", fmt_n(cases), " cases)"))) +
+      geom_col(width = 0.7, position = position_stack(reverse = TRUE)) +
+      scale_y_discrete(limits = rev(insurance_levels)) +
+      scale_fill_manual(values = stage_colors) +
+      labs(x = "Percent of cases", y = NULL, fill = NULL) +
+      theme_app
+    ggplotly(p, tooltip = "text") %>% no_legend()
+  })
+
+  # ---- Trends ----
+  trend_data <- reactive({
+    req(input$trend_ins)
+    m <- input$trend_measure
+    if (m %in% c("late", "early")) {
+      d <- by_year %>% mutate(value = if (m == "late") pct_late else pct_early)
+    } else {
+      # A single stage: percent of known-stage cases for stages 0-IV,
+      # percent of all cases for the other categories
+      d <- counts %>%
+        group_by(year, insurance) %>%
+        summarise(value = 100 * sum(cases[stage == m]) /
+                    if (m %in% staged_codes) sum(cases[stage %in% staged_codes]) else sum(cases),
+                  .groups = "drop")
+    }
+    filter(d, insurance %in% input$trend_ins)
+  })
+
+  output$trend_title <- renderText({
+    label <- names(stage_choices)[stage_choices == input$trend_measure]
+    paste("Percent of cases diagnosed at", label, "by insurance type")
+  })
+
+  output$trend_plot <- renderPlotly({
+    d <- trend_data()
+    p <- ggplot(d, aes(x = year, y = value, colour = insurance,
+                       text = paste0(insurance, ", ", year, ": ", pct(value)))) +
+      aca_line +
+      geom_line(aes(group = insurance), linewidth = 1) +
+      geom_point(size = 2) +
+      scale_colour_manual(values = insurance_colors) +
+      scale_x_continuous(breaks = years) +
+      labs(x = "Year of diagnosis", y = "Percent", colour = NULL) +
+      theme_app
+    ggplotly(p, tooltip = "text") %>% no_legend()
+  })
+
+  # ---- Before vs. after the ACA ----
+  output$aca_plot <- renderPlotly({
+    late <- input$aca_measure == "late"
+    d <- aca_tab %>%
+      mutate(before = if (late) pct_late_before else pct_early_before,
+             after  = if (late) pct_late_after  else pct_early_after)
+    p <- ggplot(d, aes(y = insurance)) +
+      geom_segment(aes(x = before, xend = after, yend = insurance), colour = "grey60") +
+      geom_point(aes(x = before, colour = insurance,
+                     text = paste0(insurance, ", 2011-2013: ", pct(before))),
+                 shape = 21, fill = "white", size = 3, stroke = 1.2) +
+      geom_point(aes(x = after, colour = insurance,
+                     text = paste0(insurance, ", 2014-2016: ", pct(after))), size = 3) +
+      scale_colour_manual(values = insurance_colors, guide = "none") +
+      scale_y_discrete(limits = rev(insurance_levels)) +
+      labs(x = if (late) "% diagnosed at stage III-IV" else "% diagnosed at stage 0-I", y = NULL) +
+      theme_app
+    ggplotly(p, tooltip = "text") %>% layout(showlegend = FALSE)
+  })
+
+  output$mix_plot <- renderPlotly({
+    d <- filter(mix, insurance %in% c("Medicaid", "Uninsured", "Other government", "Unknown"))
+    p <- ggplot(d, aes(x = year, y = pct_of_cases, colour = insurance,
+                       text = paste0(insurance, ", ", year, ": ", pct(pct_of_cases)))) +
+      aca_line +
+      geom_line(aes(group = insurance), linewidth = 1) +
+      geom_point(size = 2) +
+      scale_colour_manual(values = insurance_colors) +
+      scale_x_continuous(breaks = years) +
+      labs(x = NULL, y = "% of all cancer patients", colour = NULL) +
+      theme_app
+    ggplotly(p, tooltip = "text") %>% no_legend()
+  })
+
+  output$aca_table <- renderDT({
+    d <- data.frame(
+      Insurance             = aca_tab$insurance,
+      `% late 2011-13`      = pct(aca_tab$pct_late_before),
+      `% late 2014-16`      = pct(aca_tab$pct_late_after),
+      `Change (points)`     = fmt_change(aca_tab$change_late),
+      p                     = fmt_p(aca_tab$p_value),
+      `Relative to private` = c("(reference)",
+                                sprintf("%.2f (%.2f-%.2f)", did_tab$odds_ratio,
+                                        did_tab$lower, did_tab$upper)),
+      check.names = FALSE)
+    datatable(d, rownames = FALSE, options = list(dom = "t", ordering = FALSE))
+  })
+
+  # ---- Odds ratios ----
+  output$or_plot <- renderPlotly({
+    p <- ggplot(or_tab, aes(x = odds_ratio, y = reorder(term, odds_ratio), colour = term,
+                            text = sprintf("%s: OR %.2f (95%% CI %.2f-%.2f)",
+                                           term, odds_ratio, lower, upper))) +
+      geom_vline(xintercept = 1, linetype = "dashed", colour = "grey50") +
+      geom_errorbar(aes(xmin = lower, xmax = upper), width = 0.2) +
+      geom_point(size = 4) +
+      scale_colour_manual(values = insurance_colors, guide = "none") +
+      scale_x_continuous(limits = c(0.9, NA)) +
+      labs(x = "Odds ratio (1 = same as private insurance)", y = NULL) +
+      theme_app
+    ggplotly(p, tooltip = "text") %>% layout(showlegend = FALSE)
+  })
+
+  output$or_table <- renderDT({
+    d <- data.frame(Insurance = or_tab$term,
+                    `Odds ratio` = sprintf("%.2f", or_tab$odds_ratio),
+                    `95% CI` = sprintf("%.2f-%.2f", or_tab$lower, or_tab$upper),
+                    p = fmt_p(or_tab$p_value),
+                    check.names = FALSE)
+    datatable(d, rownames = FALSE, options = list(dom = "t", ordering = FALSE))
+  })
+
+  # ---- Data ----
+  output$data_table <- renderDT({
+    d <- counts %>%
+      select(year, insurance, stage_label, cases) %>%
+      arrange(year, insurance, stage_label) %>%
+      pivot_wider(names_from = stage_label, values_from = cases)
+    datatable(d, rownames = FALSE, filter = "top",
+              options = list(pageLength = 12, scrollX = TRUE))
+  })
+
+  output$download_data <- downloadHandler(
+    filename = "ncdb_stage_by_insurance.csv",
+    content = function(file) file.copy("data/ncdb_stage_by_insurance.csv", file)
+  )
+}

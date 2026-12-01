@@ -34,3 +34,9 @@ vignettes/*.pdf
 
 # Shiny token, see https://shiny.rstudio.com/articles/shinyapps.html
 rsconnect/
+
+# Raw NCDB Excel exports (not shared; see R/prepare_data.R)
+*.xlsx
+
+# HTML preview of the report (the .md version is what GitHub shows)
+analysis/*.html

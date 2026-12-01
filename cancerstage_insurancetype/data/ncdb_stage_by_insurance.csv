@@ -1,0 +1,481 @@
+"year","insurance","stage","cases"
+2007,"Medicaid","NAPP",1805
+2007,"Medicaid","OC",7
+2007,"Medicaid","S0",2020
+2007,"Medicaid","SI",7151
+2007,"Medicaid","SII",6821
+2007,"Medicaid","SIII",5768
+2007,"Medicaid","SIV",7420
+2007,"Medicaid","UNK",3808
+2007,"Medicare","NAPP",7063
+2007,"Medicare","OC",94
+2007,"Medicare","S0",34091
+2007,"Medicare","SI",100804
+2007,"Medicare","SII",104168
+2007,"Medicare","SIII",55055
+2007,"Medicare","SIV",62965
+2007,"Medicare","UNK",51687
+2007,"Other government","NAPP",498
+2007,"Other government","OC",1
+2007,"Other government","S0",1588
+2007,"Other government","SI",4359
+2007,"Other government","SII",7682
+2007,"Other government","SIII",2714
+2007,"Other government","SIV",3289
+2007,"Other government","UNK",2080
+2007,"Private","NAPP",12053
+2007,"Private","OC",44
+2007,"Private","S0",40558
+2007,"Private","SI",111615
+2007,"Private","SII",109684
+2007,"Private","SIII",47418
+2007,"Private","SIV",41356
+2007,"Private","UNK",42738
+2007,"Uninsured","NAPP",1000
+2007,"Uninsured","OC",3
+2007,"Uninsured","S0",1108
+2007,"Uninsured","SI",3889
+2007,"Uninsured","SII",4150
+2007,"Uninsured","SIII",3426
+2007,"Uninsured","SIV",5058
+2007,"Uninsured","UNK",2504
+2007,"Unknown","NAPP",520
+2007,"Unknown","OC",8
+2007,"Unknown","S0",1173
+2007,"Unknown","SI",3304
+2007,"Unknown","SII",4080
+2007,"Unknown","SIII",2016
+2007,"Unknown","SIV",2606
+2007,"Unknown","UNK",2130
+2008,"Medicaid","NAPP",2087
+2008,"Medicaid","OC",13
+2008,"Medicaid","S0",2409
+2008,"Medicaid","SI",8348
+2008,"Medicaid","SII",8034
+2008,"Medicaid","SIII",6464
+2008,"Medicaid","SIV",8868
+2008,"Medicaid","UNK",2942
+2008,"Medicare","NAPP",7277
+2008,"Medicare","OC",180
+2008,"Medicare","S0",36958
+2008,"Medicare","SI",108975
+2008,"Medicare","SII",104966
+2008,"Medicare","SIII",58198
+2008,"Medicare","SIV",69531
+2008,"Medicare","UNK",37316
+2008,"Other government","NAPP",515
+2008,"Other government","OC",9
+2008,"Other government","S0",1808
+2008,"Other government","SI",4872
+2008,"Other government","SII",8054
+2008,"Other government","SIII",2900
+2008,"Other government","SIV",3556
+2008,"Other government","UNK",1694
+2008,"Private","NAPP",12239
+2008,"Private","OC",55
+2008,"Private","S0",44592
+2008,"Private","SI",119325
+2008,"Private","SII",110426
+2008,"Private","SIII",49426
+2008,"Private","SIV",45775
+2008,"Private","UNK",31116
+2008,"Uninsured","NAPP",1017
+2008,"Uninsured","OC",4
+2008,"Uninsured","S0",1189
+2008,"Uninsured","SI",4145
+2008,"Uninsured","SII",4499
+2008,"Uninsured","SIII",3719
+2008,"Uninsured","SIV",5540
+2008,"Uninsured","UNK",1954
+2008,"Unknown","NAPP",535
+2008,"Unknown","OC",5
+2008,"Unknown","S0",1401
+2008,"Unknown","SI",3704
+2008,"Unknown","SII",4275
+2008,"Unknown","SIII",2196
+2008,"Unknown","SIV",2952
+2008,"Unknown","UNK",1953
+2009,"Medicaid","NAPP",2185
+2009,"Medicaid","OC",7
+2009,"Medicaid","S0",2902
+2009,"Medicaid","SI",9767
+2009,"Medicaid","SII",8962
+2009,"Medicaid","SIII",7035
+2009,"Medicaid","SIV",9639
+2009,"Medicaid","UNK",2976
+2009,"Medicare","NAPP",7554
+2009,"Medicare","OC",133
+2009,"Medicare","S0",39054
+2009,"Medicare","SI",115872
+2009,"Medicare","SII",102782
+2009,"Medicare","SIII",59448
+2009,"Medicare","SIV",72981
+2009,"Medicare","UNK",31832
+2009,"Other government","NAPP",641
+2009,"Other government","OC",7
+2009,"Other government","S0",2065
+2009,"Other government","SI",5693
+2009,"Other government","SII",8321
+2009,"Other government","SIII",3113
+2009,"Other government","SIV",3787
+2009,"Other government","UNK",1377
+2009,"Private","NAPP",11960
+2009,"Private","OC",75
+2009,"Private","S0",46171
+2009,"Private","SI",124014
+2009,"Private","SII",110655
+2009,"Private","SIII",49349
+2009,"Private","SIV",45976
+2009,"Private","UNK",26744
+2009,"Uninsured","NAPP",1084
+2009,"Uninsured","OC",5
+2009,"Uninsured","S0",1453
+2009,"Uninsured","SI",5004
+2009,"Uninsured","SII",5034
+2009,"Uninsured","SIII",4106
+2009,"Uninsured","SIV",6189
+2009,"Uninsured","UNK",1735
+2009,"Unknown","NAPP",505
+2009,"Unknown","OC",5
+2009,"Unknown","S0",1519
+2009,"Unknown","SI",4014
+2009,"Unknown","SII",4216
+2009,"Unknown","SIII",2282
+2009,"Unknown","SIV",2991
+2009,"Unknown","UNK",1688
+2010,"Medicaid","NAPP",2417
+2010,"Medicaid","OC",16
+2010,"Medicaid","S0",3107
+2010,"Medicaid","SI",12025
+2010,"Medicaid","SII",9196
+2010,"Medicaid","SIII",7503
+2010,"Medicaid","SIV",11084
+2010,"Medicaid","UNK",2126
+2010,"Medicare","NAPP",7228
+2010,"Medicare","OC",132
+2010,"Medicare","S0",40194
+2010,"Medicare","SI",130977
+2010,"Medicare","SII",94593
+2010,"Medicare","SIII",58007
+2010,"Medicare","SIV",78895
+2010,"Medicare","UNK",23197
+2010,"Other government","NAPP",647
+2010,"Other government","OC",4
+2010,"Other government","S0",2209
+2010,"Other government","SI",7281
+2010,"Other government","SII",6605
+2010,"Other government","SIII",2938
+2010,"Other government","SIV",3891
+2010,"Other government","UNK",1094
+2010,"Private","NAPP",11446
+2010,"Private","OC",32
+2010,"Private","S0",45112
+2010,"Private","SI",140743
+2010,"Private","SII",94182
+2010,"Private","SIII",48230
+2010,"Private","SIV",46776
+2010,"Private","UNK",16767
+2010,"Uninsured","NAPP",1181
+2010,"Uninsured","OC",5
+2010,"Uninsured","S0",1693
+2010,"Uninsured","SI",6205
+2010,"Uninsured","SII",5194
+2010,"Uninsured","SIII",4265
+2010,"Uninsured","SIV",6728
+2010,"Uninsured","UNK",1719
+2010,"Unknown","NAPP",564
+2010,"Unknown","OC",13
+2010,"Unknown","S0",1647
+2010,"Unknown","SI",4696
+2010,"Unknown","SII",3616
+2010,"Unknown","SIII",2241
+2010,"Unknown","SIV",2994
+2010,"Unknown","UNK",1342
+2011,"Medicaid","NAPP",2494
+2011,"Medicaid","OC",13
+2011,"Medicaid","S0",3517
+2011,"Medicaid","SI",12966
+2011,"Medicaid","SII",9706
+2011,"Medicaid","SIII",7941
+2011,"Medicaid","SIV",11388
+2011,"Medicaid","UNK",2010
+2011,"Medicare","NAPP",7363
+2011,"Medicare","OC",138
+2011,"Medicare","S0",42010
+2011,"Medicare","SI",139798
+2011,"Medicare","SII",96585
+2011,"Medicare","SIII",59682
+2011,"Medicare","SIV",80668
+2011,"Medicare","UNK",22796
+2011,"Other government","NAPP",606
+2011,"Other government","OC",8
+2011,"Other government","S0",2368
+2011,"Other government","SI",7641
+2011,"Other government","SII",6486
+2011,"Other government","SIII",2999
+2011,"Other government","SIV",3933
+2011,"Other government","UNK",1017
+2011,"Private","NAPP",11745
+2011,"Private","OC",51
+2011,"Private","S0",46366
+2011,"Private","SI",149020
+2011,"Private","SII",93619
+2011,"Private","SIII",49402
+2011,"Private","SIV",47355
+2011,"Private","UNK",16289
+2011,"Uninsured","NAPP",1223
+2011,"Uninsured","OC",5
+2011,"Uninsured","S0",1745
+2011,"Uninsured","SI",6869
+2011,"Uninsured","SII",5282
+2011,"Uninsured","SIII",4439
+2011,"Uninsured","SIV",7315
+2011,"Uninsured","UNK",1660
+2011,"Unknown","NAPP",550
+2011,"Unknown","OC",8
+2011,"Unknown","S0",1484
+2011,"Unknown","SI",4840
+2011,"Unknown","SII",3654
+2011,"Unknown","SIII",2202
+2011,"Unknown","SIV",2795
+2011,"Unknown","UNK",1450
+2012,"Medicaid","NAPP",2498
+2012,"Medicaid","OC",8
+2012,"Medicaid","S0",3769
+2012,"Medicaid","SI",13830
+2012,"Medicaid","SII",9785
+2012,"Medicaid","SIII",7714
+2012,"Medicaid","SIV",11713
+2012,"Medicaid","UNK",1915
+2012,"Medicare","NAPP",7972
+2012,"Medicare","OC",166
+2012,"Medicare","S0",44300
+2012,"Medicare","SI",142858
+2012,"Medicare","SII",93619
+2012,"Medicare","SIII",61485
+2012,"Medicare","SIV",83372
+2012,"Medicare","UNK",20883
+2012,"Other government","NAPP",600
+2012,"Other government","OC",12
+2012,"Other government","S0",2363
+2012,"Other government","SI",7499
+2012,"Other government","SII",5806
+2012,"Other government","SIII",3037
+2012,"Other government","SIV",3911
+2012,"Other government","UNK",966
+2012,"Private","NAPP",11430
+2012,"Private","OC",62
+2012,"Private","S0",47224
+2012,"Private","SI",148641
+2012,"Private","SII",86993
+2012,"Private","SIII",48974
+2012,"Private","SIV",48388
+2012,"Private","UNK",14702
+2012,"Uninsured","NAPP",1169
+2012,"Uninsured","OC",9
+2012,"Uninsured","S0",1854
+2012,"Uninsured","SI",7253
+2012,"Uninsured","SII",5574
+2012,"Uninsured","SIII",4700
+2012,"Uninsured","SIV",7733
+2012,"Uninsured","UNK",1579
+2012,"Unknown","NAPP",557
+2012,"Unknown","OC",6
+2012,"Unknown","S0",1417
+2012,"Unknown","SI",4666
+2012,"Unknown","SII",3501
+2012,"Unknown","SIII",2253
+2012,"Unknown","SIV",3050
+2012,"Unknown","UNK",1169
+2013,"Medicaid","NAPP",2592
+2013,"Medicaid","OC",11
+2013,"Medicaid","S0",4091
+2013,"Medicaid","SI",14814
+2013,"Medicaid","SII",10366
+2013,"Medicaid","SIII",8259
+2013,"Medicaid","SIV",12783
+2013,"Medicaid","UNK",1851
+2013,"Medicare","NAPP",8067
+2013,"Medicare","OC",220
+2013,"Medicare","S0",46764
+2013,"Medicare","SI",151264
+2013,"Medicare","SII",97139
+2013,"Medicare","SIII",63173
+2013,"Medicare","SIV",88391
+2013,"Medicare","UNK",19623
+2013,"Other government","NAPP",602
+2013,"Other government","OC",15
+2013,"Other government","S0",2406
+2013,"Other government","SI",7749
+2013,"Other government","SII",5758
+2013,"Other government","SIII",3086
+2013,"Other government","SIV",3928
+2013,"Other government","UNK",922
+2013,"Private","NAPP",11926
+2013,"Private","OC",50
+2013,"Private","S0",49733
+2013,"Private","SI",152016
+2013,"Private","SII",87372
+2013,"Private","SIII",49441
+2013,"Private","SIV",49589
+2013,"Private","UNK",13383
+2013,"Uninsured","NAPP",1199
+2013,"Uninsured","OC",10
+2013,"Uninsured","S0",2042
+2013,"Uninsured","SI",7267
+2013,"Uninsured","SII",5493
+2013,"Uninsured","SIII",4789
+2013,"Uninsured","SIV",8137
+2013,"Uninsured","UNK",1331
+2013,"Unknown","NAPP",630
+2013,"Unknown","OC",7
+2013,"Unknown","S0",1585
+2013,"Unknown","SI",5452
+2013,"Unknown","SII",3703
+2013,"Unknown","SIII",2512
+2013,"Unknown","SIV",3401
+2013,"Unknown","UNK",1190
+2014,"Medicaid","NAPP",2913
+2014,"Medicaid","OC",14
+2014,"Medicaid","S0",4829
+2014,"Medicaid","SI",17876
+2014,"Medicaid","SII",11534
+2014,"Medicaid","SIII",9560
+2014,"Medicaid","SIV",13811
+2014,"Medicaid","UNK",2201
+2014,"Medicare","NAPP",8579
+2014,"Medicare","OC",127
+2014,"Medicare","S0",48475
+2014,"Medicare","SI",154928
+2014,"Medicare","SII",98641
+2014,"Medicare","SIII",65718
+2014,"Medicare","SIV",92266
+2014,"Medicare","UNK",19073
+2014,"Other government","NAPP",651
+2014,"Other government","OC",7
+2014,"Other government","S0",2599
+2014,"Other government","SI",8109
+2014,"Other government","SII",6067
+2014,"Other government","SIII",3402
+2014,"Other government","SIV",4284
+2014,"Other government","UNK",960
+2014,"Private","NAPP",11895
+2014,"Private","OC",43
+2014,"Private","S0",50214
+2014,"Private","SI",155878
+2014,"Private","SII",86568
+2014,"Private","SIII",51173
+2014,"Private","SIV",52037
+2014,"Private","UNK",13236
+2014,"Uninsured","NAPP",896
+2014,"Uninsured","OC",2
+2014,"Uninsured","S0",1548
+2014,"Uninsured","SI",5492
+2014,"Uninsured","SII",4167
+2014,"Uninsured","SIII",3644
+2014,"Uninsured","SIV",6167
+2014,"Uninsured","UNK",905
+2014,"Unknown","NAPP",534
+2014,"Unknown","OC",5
+2014,"Unknown","S0",1714
+2014,"Unknown","SI",5294
+2014,"Unknown","SII",3367
+2014,"Unknown","SIII",2415
+2014,"Unknown","SIV",3440
+2014,"Unknown","UNK",1211
+2015,"Medicaid","NAPP",2970
+2015,"Medicaid","OC",9
+2015,"Medicaid","S0",5010
+2015,"Medicaid","SI",19579
+2015,"Medicaid","SII",11967
+2015,"Medicaid","SIII",9854
+2015,"Medicaid","SIV",14646
+2015,"Medicaid","UNK",2171
+2015,"Medicare","NAPP",8555
+2015,"Medicare","OC",126
+2015,"Medicare","S0",49956
+2015,"Medicare","SI",162703
+2015,"Medicare","SII",103100
+2015,"Medicare","SIII",67518
+2015,"Medicare","SIV",95669
+2015,"Medicare","UNK",19382
+2015,"Other government","NAPP",648
+2015,"Other government","OC",3
+2015,"Other government","S0",2993
+2015,"Other government","SI",9615
+2015,"Other government","SII",7301
+2015,"Other government","SIII",3802
+2015,"Other government","SIV",5022
+2015,"Other government","UNK",918
+2015,"Private","NAPP",12162
+2015,"Private","OC",36
+2015,"Private","S0",50786
+2015,"Private","SI",159606
+2015,"Private","SII",89221
+2015,"Private","SIII",52689
+2015,"Private","SIV",54151
+2015,"Private","UNK",13666
+2015,"Uninsured","NAPP",867
+2015,"Uninsured","OC",3
+2015,"Uninsured","S0",1431
+2015,"Uninsured","SI",5359
+2015,"Uninsured","SII",3823
+2015,"Uninsured","SIII",3299
+2015,"Uninsured","SIV",5456
+2015,"Uninsured","UNK",864
+2015,"Unknown","NAPP",604
+2015,"Unknown","OC",6
+2015,"Unknown","S0",1710
+2015,"Unknown","SI",5473
+2015,"Unknown","SII",3798
+2015,"Unknown","SIII",2493
+2015,"Unknown","SIV",3325
+2015,"Unknown","UNK",777
+2016,"Medicaid","NAPP",2852
+2016,"Medicaid","OC",6
+2016,"Medicaid","S0",4785
+2016,"Medicaid","SI",19460
+2016,"Medicaid","SII",11767
+2016,"Medicaid","SIII",9506
+2016,"Medicaid","SIV",14758
+2016,"Medicaid","UNK",2566
+2016,"Medicare","NAPP",8876
+2016,"Medicare","OC",75
+2016,"Medicare","S0",48764
+2016,"Medicare","SI",162070
+2016,"Medicare","SII",104588
+2016,"Medicare","SIII",66878
+2016,"Medicare","SIV",97002
+2016,"Medicare","UNK",21161
+2016,"Other government","NAPP",618
+2016,"Other government","OC",0
+2016,"Other government","S0",3037
+2016,"Other government","SI",9120
+2016,"Other government","SII",7274
+2016,"Other government","SIII",3604
+2016,"Other government","SIV",4820
+2016,"Other government","UNK",995
+2016,"Private","NAPP",11909
+2016,"Private","OC",16
+2016,"Private","S0",49345
+2016,"Private","SI",157446
+2016,"Private","SII",86598
+2016,"Private","SIII",51743
+2016,"Private","SIV",54674
+2016,"Private","UNK",14786
+2016,"Uninsured","NAPP",811
+2016,"Uninsured","OC",1
+2016,"Uninsured","S0",1285
+2016,"Uninsured","SI",4879
+2016,"Uninsured","SII",3601
+2016,"Uninsured","SIII",3066
+2016,"Uninsured","SIV",5353
+2016,"Uninsured","UNK",902
+2016,"Unknown","NAPP",390
+2016,"Unknown","OC",4
+2016,"Unknown","S0",1292
+2016,"Unknown","SI",3962
+2016,"Unknown","SII",2591
+2016,"Unknown","SIII",1647
+2016,"Unknown","SIV",2330
+2016,"Unknown","UNK",681
